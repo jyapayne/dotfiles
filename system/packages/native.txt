@@ -1,5 +1,6 @@
 7zip
 adobe-source-code-pro-fonts
+alsa-firmware
 amd-ucode
 android-tools
 antiword
@@ -19,6 +20,9 @@ base
 base-devel
 bind
 blueman
+bluerune-appstream-data
+bluerune-extension-todo
+bluerune-keyring
 bluez
 bluez-obex
 bluez-utils
@@ -93,7 +97,6 @@ jdk17-openjdk
 kubectl
 kvantum
 libntfs-3g
-libreoffice-fresh
 libspng
 libva-utils
 limine
@@ -166,6 +169,7 @@ qemu-base
 qt6ct
 radare2
 reflector
+remmina
 reptyr
 rlwrap
 rofi
@@ -215,6 +219,7 @@ virt-viewer
 virtualbox
 vlc
 vlc-plugin-ffmpeg
+vlc-plugins-all
 vulkan-headers
 vulkan-radeon
 vulkan-tools

@@ -15,6 +15,7 @@ video/x-msvideo=vlc.desktop;mpv.desktop;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
 x-scheme-handler/ton=org.telegram.desktop.desktop;
 x-scheme-handler/web+msteams=teams-for-linux.desktop;
+text/markdown=org.xfce.mousepad.desktop;
 
 [Default Applications]
 application/epub+zip=com.github.johnfactotum.Foliate.desktop;
@@ -55,3 +56,4 @@ text/plain=nvim.desktop;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop
 x-scheme-handler/ton=org.telegram.desktop.desktop
 x-scheme-handler/web+msteams=teams-for-linux.desktop
+text/markdown=org.xfce.mousepad.desktop;

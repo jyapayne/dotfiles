@@ -4,6 +4,19 @@
 -- `bluerunectl hypr status` says how to make Hyprland read it.
 bluerune_owned = "1"
 
+hl.config({
+    ecosystem = {
+        no_donation_nag = true,
+    },
+    general = {
+        gaps_in = { top = 1, right = 1, bottom = 1, left = 1 },
+        gaps_out = { top = 0, right = 0, bottom = 0, left = 0 },
+        snap = {
+            window_gap = 1,
+        },
+    },
+})
+
 -- <bluerune:animations>
 -- Animations set in BlueRune's Settings. Don't edit this block: BlueRune rewrites it.
 -- animations: {"curves":[],"own":{},"was":{"border":{"enabled":true,"speed":10.0,"curve":"emphasizedDecel","style":""},"borderangle":{"enabled":false,"speed":1.0,"curve":"default","style":""},"fade":{"enabled":true,"speed":2.5,"curve":"bluerune","style":""},"fadeIn":{"enabled":true,"speed":3.0,"curve":"emphasizedDecel","style":""},"fadeLayersIn":{"enabled":true,"speed":0.5,"curve":"menu_decel","style":""},"fadeLayersOut":{"enabled":true,"speed":2.7,"curve":"stall","style":""},"fadeOut":{"enabled":true,"speed":2.0,"curve":"emphasizedDecel","style":""},"global":{"enabled":true,"speed":8.0,"curve":"default","style":""},"glowangle":{"enabled":false,"speed":1.0,"curve":"default","style":""},"layersIn":{"enabled":true,"speed":2.7,"curve":"emphasizedDecel","style":"popin 93%"},"layersOut":{"enabled":true,"speed":2.4,"curve":"menu_accel","style":"popin 94%"},"shadowangle":{"enabled":false,"speed":1.0,"curve":"default","style":""},"specialWorkspaceIn":{"enabled":true,"speed":2.8,"curve":"emphasizedDecel","style":"slidevert"},"specialWorkspaceOut":{"enabled":true,"speed":1.2,"curve":"emphasizedAccel","style":"slidevert"},"windows":{"enabled":true,"speed":3.0,"curve":"bluerune","style":"popin 90%"},"windowsIn":{"enabled":true,"speed":3.0,"curve":"emphasizedDecel","style":"popin 80%"},"windowsMove":{"enabled":true,"speed":3.0,"curve":"emphasizedDecel","style":"slide"},"windowsOut":{"enabled":true,"speed":2.0,"curve":"emphasizedDecel","style":"popin 90%"},"workspaces":{"enabled":true,"speed":2.5,"curve":"bluerune","style":"slide"},"zoomFactor":{"enabled":true,"speed":3.0,"curve":"standardDecel","style":""}},"speed":1.5}

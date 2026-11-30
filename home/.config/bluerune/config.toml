@@ -6,11 +6,12 @@ mode = "dark"
 [bar]
 
 [bar.tray]
-pinned = ["Fcitx", "Steam", "SpiderWeb", "TelegramDesktop", "qBittorrent", "Proton VPN", "Microsoft Teams", "Microsoft Teams (1)", "Microsoft Teams (2)"]
+pinned = ["Fcitx", "Steam", "SpiderWeb", "TelegramDesktop", "qBittorrent", "Proton VPN", "Microsoft Teams", "Microsoft Teams (1)", "Microsoft Teams (2)", "Cider", "Remmina", "vlc"]
 
 [notifications]
-senders = ["notify-send", "omp", "bluerune-settings.desktop", "Screenshots", "org.kde.kded6.desktop", "bluerune.desktop", "org.telegram.desktop", "org.qbittorrent.qBittorrent.desktop", "firefox-developer-edition.desktop", "ps5upload-desktop", "blueman"]
+senders = ["notify-send", "omp", "bluerune-settings.desktop", "Screenshots", "org.kde.kded6.desktop", "bluerune.desktop", "org.telegram.desktop", "org.qbittorrent.qBittorrent.desktop", "firefox-developer-edition.desktop", "ps5upload-desktop", "blueman", "sh.cider.Cider.desktop"]
 timeout = 7
+app_rules = ["sh.cider.Cider.desktop|history,badge,sound"]
 
 [display.night_light]
 temperature = 5000
@@ -43,6 +44,13 @@ animation_speed = 1.5
 
 [fonts]
 clock_weight = 700
+antialiasing = "on"
 
 [sounds]
 theme = "bluerune-retro"
+
+[sounds.volume]
+stock = "soft-bell"
+
+[sounds.device_removed]
+stock = "soft-bell"

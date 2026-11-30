@@ -9,5 +9,25 @@
     "case_sensitive": false
   },
   "show_hidden": false,
-  "open_with": "double"
+  "open_with": "double",
+  "tooltips": true,
+  "panels": {
+    "places": true,
+    "folders": false,
+    "information": false,
+    "folders_width": 240.0,
+    "information_width": 290.0,
+    "terminal_height": 240.0
+  },
+  "git": true,
+  "start": "last-session",
+  "details": {
+    "columns": [
+      "size",
+      "modified",
+      "type",
+      "path"
+    ],
+    "widths": {}
+  }
 }

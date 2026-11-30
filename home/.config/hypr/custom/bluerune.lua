@@ -25,9 +25,11 @@ if is_file_exists(HOME .. "/.config/hypr/bluerune.lua") then
     require("bluerune")
 end
 
--- BlueRune Files answers "Show in folder" (org.freedesktop.FileManager1) ahead of Dolphin, and
--- Clocks' service rings alarms and timers with its window closed.
--- The BlueRune session target does this itself; this session doesn't run that target.
+-- BlueRune's session target: what the BlueRune login entry runs beside Hyprland, here
+-- started by hand since this session is the plain Hyprland one. It brings Files as the file
+-- manager, Clocks' alarms and timers, and the extensions installed from the Store (each
+-- package's unit is wanted by it); the shell, hypridle and the portals it also wants are
+-- already running and stay as they are.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("systemctl --user start bluerune-file-manager.service bluerune-clocks.service")
+    hl.exec_cmd("systemctl --user start bluerune-session.target")
 end)

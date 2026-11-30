@@ -8,10 +8,12 @@ cups.path
 cups.service
 cups.socket
 docker.service
+fstrim.timer
 getty@.service
 greetd.service
 iwd.service
 mnt-backup\x2ddrive.mount
+paccache.timer
 power-profiles-daemon.service
 proton.VPN.service
 remote-fs.target
