@@ -1,0 +1,9 @@
+# What Settings › Extensions turned on or off. Written by BlueRune.
+[on]
+"ext:todo" = true
+
+[names]
+"ext:todo" = "To do"
+
+[quick]
+order = []
