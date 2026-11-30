@@ -13,38 +13,42 @@
 -- Start ------------------------------------------------------------------------------------
 
 hl.on("hyprland.start", function()
-    -- Give systemd and D-Bus the session's environment, then start the shell as a user
-    -- service, so it restarts if it crashes and stops with the session. With uwsm, or with
-    -- `systemctl --user enable bluerune.service` and a session that starts
-    -- graphical-session.target, the second half does nothing and is harmless.
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP && systemctl --user start bluerune.service")
+    -- Give systemd and D-Bus the session's environment, then start what the BlueRune session
+    -- runs beside Hyprland, bluerune-session.target: the shell as a user service (restarted
+    -- if it crashes, stopped with the session), hypridle, the portals, Files as the file
+    -- manager, Clocks' alarms, and the extensions installed from the Store. What runs
+    -- already, as in the BlueRune session or under uwsm, is left as it is.
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP && systemctl --user start bluerune-session.target")
 end)
 
--- Stop the shell with Hyprland, so it isn't left trying to reach a compositor that is gone.
+-- Stop them with Hyprland, so the shell isn't left trying to reach a compositor that is gone.
 hl.on("hyprland.shutdown", function()
-    hl.exec_cmd("systemctl --user stop bluerune.service")
+    hl.exec_cmd("systemctl --user stop bluerune-session.target bluerune.service")
 end)
 
 -- Shell ------------------------------------------------------------------------------------
 
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("bluerunectl launcher toggle"), { description = "Shell: App launcher" })
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("bluerunectl launcher toggle"), { description = "Shell: Launcher" })
 hl.bind("SUPER + V", hl.dsp.exec_cmd("bluerunectl launcher clipboard"), { description = "Shell: Clipboard history" })
 hl.bind("SUPER + PERIOD", hl.dsp.exec_cmd("bluerunectl launcher emoji"), { description = "Shell: Emoji" })
+hl.bind("SUPER + SHIFT + PERIOD", hl.dsp.exec_cmd("bluerunectl launcher characters"), { description = "Shell: Character picker" })
 hl.bind("SUPER + N", hl.dsp.exec_cmd("bluerunectl quick toggle"), { description = "Shell: Quick settings" })
+hl.bind("SUPER + G", hl.dsp.exec_cmd("bluerunectl widgets toggle"), { description = "Shell: Widgets" })
 hl.bind("SUPER + I", hl.dsp.exec_cmd("bluerunectl settings open"), { description = "Shell: Settings" })
-hl.bind("SUPER + J", hl.dsp.exec_cmd("bluerunectl bar toggle"), { description = "Shell: Toggle bar" })
-hl.bind("SUPER + SLASH", hl.dsp.exec_cmd("bluerunectl cheatsheet toggle"), { description = "Shell: Cheatsheet" })
-hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("bluerunectl session toggle"), { description = "Shell: Session screen" })
+hl.bind("SUPER + J", hl.dsp.exec_cmd("bluerunectl bar toggle"), { description = "Shell: Show or hide bar" })
+hl.bind("SUPER + SLASH", hl.dsp.exec_cmd("bluerunectl cheatsheet toggle"), { description = "Shell: Keyboard shortcuts" })
+hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("bluerunectl session toggle"), { description = "Shell: Session menu" })
 
--- The keyboard's way into the bar and the notification popups: Tab and the arrows walk their
--- controls, Return presses one, Escape (or a press elsewhere) hands the keys back.
-hl.bind("CTRL + ALT + TAB", hl.dsp.exec_cmd("bluerunectl bar focus"), { description = "Shell: Walk the bar from the keyboard" })
-hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("bluerunectl notifications focus"), { description = "Shell: Reach the notifications from the keyboard" })
+-- The keyboard's way into the bar and the notification popups: Tab and the arrow keys move
+-- between their controls, Return selects one, and Esc (or selecting elsewhere) gives the
+-- keys back.
+hl.bind("CTRL + ALT + TAB", hl.dsp.exec_cmd("bluerunectl bar focus"), { description = "Shell: Focus bar" })
+hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("bluerunectl notifications focus"), { description = "Shell: Focus notifications" })
 
--- The overview: every workspace with its windows. Type to find a window.
+-- The overview: every workspace with its windows. Start typing to find a window.
 hl.bind("SUPER + TAB", hl.dsp.exec_cmd("bluerunectl overview toggle"), { description = "Shell: Overview" })
 
--- The task switcher: hold Alt and press Tab to go through the windows, most recently used
+-- The window switcher: hold Alt and press Tab to go through the windows, most recently used
 -- first; Shift goes back. Hyprland has no event for a modifier let go, so the release of
 -- Alt is bound too: it chooses the window. `non_consuming` and `transparent` leave the
 -- release to apps and to every other bind.
@@ -54,7 +58,7 @@ for _, key in ipairs({ "ALT_L", "ALT_R" }) do
     hl.bind(key, hl.dsp.exec_cmd("bluerunectl switcher done"), { ignore_mods = true, transparent = true, non_consuming = true, release = true })
 end
 
--- The region selector: freeze the screen and drag, click a window or draw round something.
+-- The region selector: freeze the screen and drag, select a window, or draw around something.
 -- A second record (or `bluerunectl region stop`, or the bar's record button) stops recording.
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("bluerunectl region screenshot"), { description = "Shell: Screenshot a region" })
 hl.bind("Print", hl.dsp.exec_cmd("bluerunectl region screenshot"), { description = "Shell: Screenshot a region" })
@@ -73,7 +77,9 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("bluerunectl brightness up"), { l
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("bluerunectl brightness down"), { locked = true, repeating = true })
 
 -- Tell the shell while Super is held, so the bar can show workspace numbers. `transparent`
--- leaves every other Super bind working.
+-- leaves every other Super bind working. The release is `locked` and `dont_inhibit` so it
+-- still reaches the shell when Super comes up over the lock screen or over a window that
+-- takes the keyboard's shortcuts (a VM, a remote desktop); otherwise the numbers stay up.
 for _, key in ipairs({ "SUPER_L", "SUPER_R" }) do
     hl.bind(key, hl.dsp.exec_cmd("bluerunectl super down"), { ignore_mods = true, transparent = true })
     hl.bind(key, hl.dsp.exec_cmd("bluerunectl super up"), { ignore_mods = true, transparent = true, release = true, locked = true, dont_inhibit = true })
@@ -92,15 +98,26 @@ end)
 -- BlueRune animates its own surfaces; without this Hyprland would animate them a second time.
 hl.layer_rule({ match = { namespace = "bluerune-.*" }, no_anim = true })
 
+-- BlueRune's apps ---------------------------------------------------------------------------
+
+-- The calculator key opens BlueRune's calculator, which floats at a calculator's size.
+hl.bind("XF86Calculator", hl.dsp.exec_cmd("bluerune-calc"), { description = "App: Calculator" })
+hl.window_rule({ match = { class = "^(bluerune-calc)$" }, float = true })
+hl.window_rule({ match = { class = "^(bluerune-calc)$" }, size = { 420, 640 } })
+hl.window_rule({ match = { class = "^(bluerune-calc)$" }, center = true })
+
 -- Window motion ----------------------------------------------------------------------------
 
 -- Optional: windows and workspaces move with the same feel as the shell's own surfaces,
--- a quick ease-out of about a quarter of a second. The Animations page of Settings can
--- change these later. Leave this section out to keep your own animations.
-hl.curve("bluerune", { type = "bezier", points = { { 0.2, 0.9 }, { 0.1, 1 } } })
-hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "bluerune", style = "popin 90%" })
-hl.animation({ leaf = "fade", enabled = true, speed = 2.5, bezier = "bluerune" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "bluerune", style = "slide" })
+-- a quick ease-out of about a quarter of a second in and a little less out (`presence` fits
+-- the shell's critically damped spring). The Animations page of Settings can change these
+-- later. Leave this section out to keep your own animations.
+hl.curve("presence", { type = "bezier", points = { { 0.3, 0.3 }, { 0.22, 1 } } })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2.4, bezier = "presence", style = "popin 90%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.6, bezier = "presence", style = "popin 90%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 2.4, bezier = "presence" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.6, bezier = "presence" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.4, bezier = "presence", style = "slide" })
 
 -- BlueRune's own file ----------------------------------------------------------------------
 --
@@ -112,9 +129,7 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "bluer
 -- changes still apply, but only while BlueRune runs. `bluerunectl hypr status` shows the
 -- file, whether Hyprland loads it, and the exact line to add.
 --
--- Window borders follow the accent: Appearance > Colours > "Colour window borders to
--- match" (on by default) keeps the focused window's border in the accent and the others
--- in a quiet grey, light or dark with the shell, in the same file. To use your own border
--- colours, turn it off, or set `general.col.active_border` after `require("bluerune")`.
-
-hl.bind("SUPER + SHIFT + PERIOD", hl.dsp.exec_cmd("bluerunectl launcher characters"), { description = "Shell: Character picker" })
+-- Window borders follow the accent: Appearance › Colors › Match window borders to accent
+-- (on by default) keeps the focused window's border in the accent and the others in a
+-- quiet gray, light or dark with the shell, in the same file. To use your own border
+-- colors, turn it off, or set `general.col.active_border` after `require("bluerune")`.
