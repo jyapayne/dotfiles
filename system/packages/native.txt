@@ -21,8 +21,11 @@ base-devel
 bind
 blueman
 bluerune-appstream-data
+bluerune-desktop
 bluerune-extension-todo
 bluerune-keyring
+bluerune-mirrorlist
+bluerune-system
 bluez
 bluez-obex
 bluez-utils
@@ -100,6 +103,8 @@ libntfs-3g
 libspng
 libva-utils
 limine
+limine-mkinitcpio-hook
+limine-snapper-sync
 linux
 linux-firmware
 linux-headers
@@ -178,6 +183,7 @@ rust-analyzer
 satty
 sddm
 smartmontools
+snap-pac
 snapper
 socat
 sof-firmware

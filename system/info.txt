@@ -1,5 +1,5 @@
 # Facts about the machine this backup came from. Informational: deploy doesn't apply it.
-os: Arch Linux
+os: BlueRune (Arch Linux)
 kernel: 7.3.5-arch1-1
 hyprland: 0.57.2
 login shell: /bin/zsh
