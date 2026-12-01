@@ -19,6 +19,11 @@ hl.on("hyprland.start", function()
     -- manager, Clocks' alarms, and the extensions installed from the Store. What runs
     -- already, as in the BlueRune session or under uwsm, is left as it is.
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP && systemctl --user start bluerune-session.target")
+    -- End them with the login, even when Hyprland can't (killed with its launcher, or the
+    -- login closed under it): left running, the next BlueRune login would find a session
+    -- "already active" and go back to the login screen. uwsm does this for its sessions.
+    -- (`test`, not `[`: a command starting with `[` gives Hyprland rules for its window.)
+    hl.exec_cmd('test -n "$XDG_SESSION_ID" && systemctl --user start "bluerune-session-bind@$XDG_SESSION_ID.service"')
 end)
 
 -- Stop them with Hyprland, so the shell isn't left trying to reach a compositor that is gone.

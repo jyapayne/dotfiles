@@ -6,7 +6,7 @@ mode = "dark"
 [bar]
 
 [bar.tray]
-pinned = ["Fcitx", "Steam", "SpiderWeb", "TelegramDesktop", "qBittorrent", "Proton VPN", "Microsoft Teams", "Microsoft Teams (1)", "Microsoft Teams (2)", "Cider", "Remmina", "vlc"]
+pinned = ["Fcitx", "Steam", "SpiderWeb", "TelegramDesktop", "qBittorrent", "Proton VPN", "Microsoft Teams", "Microsoft Teams (1)", "Microsoft Teams (2)", "Cider", "Remmina", "vlc", "org.localsend.localsend_app"]
 
 [notifications]
 senders = ["notify-send", "omp", "bluerune-settings.desktop", "Screenshots", "org.kde.kded6.desktop", "bluerune.desktop", "org.telegram.desktop", "org.qbittorrent.qBittorrent.desktop", "firefox-developer-edition.desktop", "ps5upload-desktop", "blueman", "sh.cider.Cider.desktop", "org.freedesktop.network-manager-applet.desktop"]
@@ -39,9 +39,6 @@ text_command = "/home/joey/.local/bin/indra-text {file} --cores 4"
 [login]
 take_over = true
 
-[workspace]
-animation_speed = 1.5
-
 [fonts]
 clock_weight = 700
 antialiasing = "on"
@@ -54,3 +51,6 @@ stock = "soft-bell"
 
 [sounds.device_removed]
 stock = "soft-bell"
+
+[workspace]
+animation_speed = 1.5
