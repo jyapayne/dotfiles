@@ -5,7 +5,7 @@
 -- ii binds that would fire alongside BlueRune's on the same keys.
 for _, key in ipairs({
     "SUPER + SUPER_L", "SUPER + SUPER_R", -- ii's Super tap falls back to fuzzel without Quickshell
-    "SUPER + Tab", "SUPER + N", "SUPER + I", "SUPER + J", "SUPER + Slash",
+    "SUPER + Tab", "SUPER + N", "SUPER + I", "SUPER + Slash",
     "CTRL + ALT + Delete", "Print",
     "SUPER + SHIFT + S", "SUPER + SHIFT + A", "SUPER + SHIFT + T",
     "SUPER + SHIFT + R", "SUPER + SHIFT + ALT + R", "SUPER + SHIFT + N",
@@ -20,6 +20,12 @@ for _, key in ipairs({
 end
 
 require("bluerune-binds")
+-- Super+J is Vim's focus-down here (custom/keybinds.lua); BlueRune's bar toggle moves to
+-- Ctrl+Super+Shift+J, where ii's was.
+hl.unbind("SUPER + J")
+hl.bind("SUPER + J", hl.dsp.focus({ direction = "d" }), { description = "Window: Focus Down" })
+hl.unbind("CTRL + SUPER + SHIFT + J")
+hl.bind("CTRL + SUPER + SHIFT + J", hl.dsp.exec_cmd("bluerunectl bar toggle"), { description = "Shell: Show or hide bar" })
 hl.bind("CTRL + SUPER + R", hl.dsp.exec_cmd("systemctl --user restart bluerune.service"), { description = "Shell: Restart BlueRune" })
 -- The file BlueRune writes; it exists once BlueRune has started.
 if is_file_exists(HOME .. "/.config/hypr/bluerune.lua") then

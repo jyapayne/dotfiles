@@ -37,10 +37,10 @@ for key, dir in pairs(vim) do
     rebind("ALT + SHIFT + " .. key, hl.dsp.send_shortcut({ mods = "", key = arrows[key]:lower(), window = "activewindow" }))
 end
 -- Resize the active window
-rebind("SUPER + ALT + K", hl.dsp.window.resize({ x = 0, y = -20 }), { repeating = true })
-rebind("SUPER + ALT + J", hl.dsp.window.resize({ x = 0, y = 20 }), { repeating = true })
-rebind("SUPER + ALT + H", hl.dsp.window.resize({ x = -20, y = 0 }), { repeating = true })
-rebind("SUPER + ALT + L", hl.dsp.window.resize({ x = 20, y = 0 }), { repeating = true })
+rebind("SUPER + ALT + K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+rebind("SUPER + ALT + J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+rebind("SUPER + ALT + H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+rebind("SUPER + ALT + L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
 -- Alt+Tab cycles windows and raises the new one
 rebind("ALT + Tab", function()
     hl.dispatch(hl.dsp.window.cycle_next())
