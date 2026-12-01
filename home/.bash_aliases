@@ -56,6 +56,7 @@ HISTFILESIZE=500000
 export TERM=xterm-256color
 #source $HOME/.sdkman/bin/sdkman-init.sh
 export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
-. $HOME/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
-. /home/joey/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
+# Sourced only if present: under /bin/sh (as login managers read ~/.profile) a missing file
+# for `.` ends the whole shell, and with it the login.
+[ -r "$HOME/.opam/opam-init/init.sh" ] && . "$HOME/.opam/opam-init/init.sh" > /dev/null 2> /dev/null || true
 

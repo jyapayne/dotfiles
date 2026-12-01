@@ -23,6 +23,7 @@ blueman
 bluerune-appstream-data
 bluerune-desktop
 bluerune-extension-todo
+bluerune-extension-weather
 bluerune-keyring
 bluerune-mirrorlist
 bluerune-system

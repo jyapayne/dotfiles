@@ -9,9 +9,9 @@ mode = "dark"
 pinned = ["Fcitx", "Steam", "SpiderWeb", "TelegramDesktop", "qBittorrent", "Proton VPN", "Microsoft Teams", "Microsoft Teams (1)", "Microsoft Teams (2)", "Cider", "Remmina", "vlc"]
 
 [notifications]
-senders = ["notify-send", "omp", "bluerune-settings.desktop", "Screenshots", "org.kde.kded6.desktop", "bluerune.desktop", "org.telegram.desktop", "org.qbittorrent.qBittorrent.desktop", "firefox-developer-edition.desktop", "ps5upload-desktop", "blueman", "sh.cider.Cider.desktop"]
+senders = ["notify-send", "omp", "bluerune-settings.desktop", "Screenshots", "org.kde.kded6.desktop", "bluerune.desktop", "org.telegram.desktop", "org.qbittorrent.qBittorrent.desktop", "firefox-developer-edition.desktop", "ps5upload-desktop", "blueman", "sh.cider.Cider.desktop", "org.freedesktop.network-manager-applet.desktop"]
 timeout = 7
-app_rules = ["sh.cider.Cider.desktop|history,badge,sound"]
+app_rules = ["sh.cider.Cider.desktop|history,badge,sound", "org.kde.kded6.desktop|sound"]
 
 [display.night_light]
 temperature = 5000
