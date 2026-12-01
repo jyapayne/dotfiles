@@ -12,16 +12,14 @@ local function rebind(keys, dispatcher, opts)
     end
 end
 
--- Shell: on-screen keyboard and bar moved off Super+K/J (Vim focus keys)
+-- Shell: ii's on-screen keyboard and bar moved off Super+K/J (Vim focus keys); BlueRune's
+-- bar toggle is on Ctrl+Super+Shift+J (custom/bluerune.lua)
 rebind("SUPER + K", nil)
 rebind("SUPER + J", nil)
-rebind("CTRL + SHIFT + SUPER + K", hl.dsp.global("quickshell:oskToggle"), { description = "Shell: Toggle on-screen keyboard" })
-rebind("CTRL + SUPER + SHIFT + J", hl.dsp.global("quickshell:barToggle"), { description = "Shell: Toggle bar" })
 rebind("CTRL + SUPER + ALT + T", nil) -- no random wallpaper
 
--- Utilities: hyprshot snip, the shell's snip on Super+Alt+Shift+S, local OCR
+-- Utilities: hyprshot snip, local OCR (BlueRune's own take Super+Shift+S and T, custom/bluerune.lua)
 rebind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot --mode region"), { description = "Utilities: Screen snip" })
-rebind("SUPER + ALT + SHIFT + S", hl.dsp.global("quickshell:regionScreenshot"), { description = "Utilities: Screen snip (shell)" })
 rebind("SUPER + SHIFT + A", nil) -- no Google Lens
 rebind("SUPER + SHIFT + T", hl.dsp.exec_cmd(HOME .. "/.config/hypr/custom/scripts/ocr.sh"), { description = "Utilities: Character recognition (Indra)" })
 
