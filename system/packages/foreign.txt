@@ -2,11 +2,13 @@ amf-amdgpu-pro
 antigravity-cli
 archlinux-themes-sddm
 bluerune-git
+bluerune-hyprland-dragfix
 bluez-qt5
 cable
 criu-git
 drawio-desktop-bin
 ffuf
+google-chrome
 gtk-engine-murrine
 icu76
 illogical-impulse-audio

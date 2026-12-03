@@ -24,6 +24,10 @@ hl.on("hyprland.start", function()
     -- "already active" and go back to the login screen. uwsm does this for its sessions.
     -- (`test`, not `[`: a command starting with `[` gives Hyprland rules for its window.)
     hl.exec_cmd('test -n "$XDG_SESSION_ID" && systemctl --user start "bluerune-session-bind@$XDG_SESSION_ID.service"')
+    -- BlueRune's Hyprland plugins, such as bluerune-hyprland-dragfix's (a drag started over
+    -- another window goes to it without the pointer moving again): each is loaded only into
+    -- the Hyprland it was built for, and none is there without its package.
+    hl.exec_cmd("/usr/lib/bluerune/bluerune-hypr-plugins")
 end)
 
 -- Stop them with Hyprland, so the shell isn't left trying to reach a compositor that is gone.
